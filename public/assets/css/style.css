@@ -1,0 +1,338 @@
+/* --- VARIABLES & RESET --- */
+/* :root permet de créer des variables réutilisables. Pratique pour changer le doré partout d'un coup ! */
+:root {
+    --gold: #D4AF37;        /* Le doré principal */
+    --dark-gold: #aa8b2c;   /* Doré foncé pour les contrastes */
+    --black: #0a0a0a;       /* Noir profond pour le luxe */
+    --dark-grey: #1a1a1a;   /* Gris foncé pour les cartes */
+    --white: #ffffff;       /* Blanc pur */
+}
+
+
+
+/* Style de base pour tout le corps du site */
+body {
+    background-color: var(--black); /* Fond du site noir */
+    color: var(--white);           /* Texte écrit en blanc par défaut */
+    font-family: 'Montserrat', sans-serif; /* Police moderne pour le texte */
+    margin: 0;                     /* Supprime les marges par défaut du navigateur */
+    padding: 0;
+}
+
+
+
+/* Style des titres et du nom de la marque */
+h1, h2, h3, .navbar-brand {
+    font-family: 'Cinzel', serif;  /* Police style "Empire Romain" pour le luxe */
+    letter-spacing: 2px;           /* Espace entre les lettres pour plus d'élégance */
+}
+
+
+/* --- LOGO --- */
+.logo-main {
+    height: 120px;                  /* Hauteur du logo dans la barre de nav */
+    width: auto;                   /* Garde les proportions de l'image */
+    transition: transform 10.3s ease; /* Animation douce pour le survol */
+}
+
+/* Effet au survol du logo */
+.logo-main:hover {
+    transform: scale(5.05);        /* Agrandit le logo de 5% quand on passe dessus */
+}
+
+/* Adaptabilité Mobile : Si l'écran fait moins de 768px (tablette/téléphone) */
+@media (max-width: 768px) {
+    .logo-main {
+        height: 45px;              /* On réduit un peu la taille du logo sur mobile */
+    }
+}
+
+/* Positionnement du logo à l'extrémité gauche */
+.navbar-brand {
+    margin-right: auto;            /* Pousse tout le reste vers la droite */
+}
+
+/* Largeur maximale de la barre de navigation */
+.container-fluid {
+    max-width: 100%; 
+}
+
+
+
+/* --- NAVIGATION --- */
+.navbar {
+    /* Fond noir avec 90% d'opacité (un peu transparent pour voir le fond en dessous) */
+
+    /* border-bottom: 1px solid rgba(212, 175, 55, 0.3);  Ligne fine dorée sous le menu  */
+   
+    padding: 1.2rem 0;             /* Espace intérieur en haut et en bas du menu */
+}
+
+
+/* Classe utilitaire pour forcer le texte en doré */
+.gold-text { color: var(--gold) !important; }
+
+
+/* Style du bouton "Réserver" */
+.btn-gold {
+    background-color: var(--gold);
+    color: var(--black);
+    font-weight: bold;
+    border-radius: 0;              /* Bordures carrées = look plus "Haut de Gamme" */
+    padding: 10px 25px;
+    border: 1px solid var(--gold);
+    transition: 0.3s;              /* Temps de l'animation au survol */
+}
+
+
+/* Effet au survol du bouton doré */
+.btn-gold:hover {
+    background-color: transparent; /* Devient vide */
+    color: var(--gold);            /* Le texte devient doré */
+}
+
+
+
+/* --- HERO SECTION (Bannière d'accueil) --- */
+.hero {
+    height: 100vh;                 /* Prend 100% de la hauteur de l'écran */
+    /* Dégradé noir par-dessus l'image pour que le texte blanc soit lisible */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('assets/img/img9.jpg') no-repeat center center fixed; /* Image de fond */
+    background-size: cover;        /* L'image remplit tout l'espace sans se déformer */
+    background-position: center;   /* Centre l'image */
+    display: flex;                 /* Utilise Flexbox pour centrer le texte */
+    align-items: center;           /* Centre verticalement */
+    justify-content: center;       /* Centre horizontalement */
+    text-align: center;
+}
+
+
+
+
+/* --- CARDS SUITES (Cartes des chambres) --- */
+.card-palace {
+    background-color: var(--dark-grey);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 0;
+    transition: transform 0.3s ease; /* Animation de montée */
+}
+
+
+/* Effet quand on passe la souris sur une chambre */
+.card-palace:hover {
+    transform: translateY(-10px);  /* La carte monte de 10 pixels */
+    border-color: var(--gold);     /* La bordure brille en doré */
+}
+
+
+/* Image à l'intérieur de la carte */
+.card-img-top {
+    border-radius: 0;
+    height: 250px;                 /* Hauteur fixe pour que toutes les images soient alignées */
+    object-fit: cover;             /* Coupe l'image proprement pour remplir le cadre */
+}
+
+
+
+
+/* --- SECTION EXPÉRIENCES (CORRECTIF VISIBILITÉ) --- */
+
+#experiences .bg-dark {
+    background-color: #080808 !important; 
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* On force tous les paragraphes de cette section en blanc pur */
+#experiences p {
+    color: #ffffff !important; /* Blanc pur pour un contraste maximum */
+    font-weight: 300; /* Un peu plus fin pour le côté élégant */
+    letter-spacing: 1px;
+}
+
+.exp-img {
+    height: 600px;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+/* Image zoom au survol */
+.overflow-hidden:hover .exp-img {
+    transform: scale(1.08);
+}
+
+
+
+
+/* --- FOOTER LUXE (Bas de page) --- */
+.footer-palace {
+    background-color: #050505;     /* Noir encore plus sombre que le body */
+    border-top: 1px solid var(--gold);
+    padding: 80px 0 30px 0;        /* Beaucoup d'espace en haut, moins en bas */
+    color: #a0a0a0;                /* Texte gris clair pour ne pas agresser l'oeil */
+}
+
+/* Titre "Imperial Palace" dans le footer */
+.footer-logo {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+/* Titres des colonnes du footer (Navigation, Infos, etc.) */
+.footer-column h5 {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    text-transform: uppercase;     /* Tout en majuscules */
+}
+
+/* Listes de liens du footer */
+.footer-links {
+    list-style: none;              /* Supprime les points noirs de liste */
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;           /* Espace entre chaque lien */
+}
+
+.footer-links a {
+    color: #a0a0a0;
+    text-decoration: none;         /* Supprime le soulignement */
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+/* Survol des liens du footer */
+.footer-links a:hover {
+    color: var(--gold);
+    padding-left: 5px;             /* Petit décalage vers la droite au survol */
+}
+
+/* Icônes des réseaux sociaux */
+.social-icons a {
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin-right: 20px;
+    transition: transform 0.3s ease, color 0.3s ease;
+    display: inline-block;         /* Nécessaire pour l'animation transform */
+}
+
+/* Survol des réseaux sociaux */
+.social-icons a:hover {
+    transform: translateY(-5px);   /* L'icône saute un peu */
+    color: var(--white);           /* Devient blanche */
+}
+
+/* Champ de saisie Newsletter */
+.newsletter-input {
+           /* background: transparent;Fond vide */
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 0;
+    color: var(--white);
+    padding: 12px;
+}
+/* Quand on clique dans le champ newsletter */
+.newsletter-input:focus {
+    background: transparent;
+    border-color: var(--gold);     /* Bordure devient dorée brillante */
+    color: var(--white);
+    box-shadow: none;              /* Supprime l'ombre bleue par défaut de Chrome */
+}
+
+
+
+
+
+
+/* Fichier: style.css */
+
+/* Permet un défilement doux quand on clique sur les liens du menu */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Évite que le menu fixe ne cache le haut de la section */
+}
+
+/* On peaufine le style des liens du menu pour qu'ils soient bien blancs/dorés */
+.nav-link {
+    color: white!important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+.nav-link:hover {
+    color: var(--gold) !important; /* Le lien devient doré au survol */
+}
+
+
+/* --- STYLE PAGES DÉTAILS --- */
+.hero-detail {
+    border-bottom: 2px solid var(--gold);
+}
+.border-gold {
+    border: 1px solid var(--gold) !important;
+}
+/* On peaufine l'affichage des listes d'équipements */
+.text-white i {
+    width: 25px;
+    text-align: center;
+}
+
+/* --- STYLE SPÉCIFIQUE SUITE ROYALE --- */
+.bg-dark-transparent {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px); /* Floute légèrement l'arrière-plan pour plus de luxe */
+}
+
+/* On force la hauteur sur les écrans PC pour l'effet Split */
+@media (min-width: 992px) {
+    .row.g-0 {
+        min-height: 800px;
+    }
+}
+/* Animation sur les icônes dorées */
+.gold-text i {
+    transition: transform 0.3s ease;
+}
+.col-md-6:hover i {
+    transform: scale(1.2);
+}
+
+
+/* Style des champs du formulaire */
+.form-control:focus, .form-select:focus {
+    background-color: rgba(212, 175, 55, 0.05) !important;
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    color: white !important;
+}
+
+/* Style pour l'icône du calendrier dans les inputs date */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Rend l'icône blanche pour être visible sur fond noir */
+    cursor: pointer;
+}
+
+/* Style des options du select */
+select option {
+    background: #1a1a1a !important;
+    color: white !important;
+}
+/* Recadrage de la colonne des motifs d'annulation */
+.motif-box {
+    max-width: 200px; /* Empêche la colonne de devenir trop large */
+    word-wrap: break-word; /* Coupe les mots trop longs */
+    white-space: normal; /* Autorise le retour à la ligne */
+    line-height: 1.2;
+    font-style: italic;
+    opacity: 0.8;
+}
+
